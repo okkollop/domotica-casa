@@ -1,0 +1,11 @@
+services:
+  domotica:
+    build: .
+    container_name: domotica-casa
+    restart: unless-stopped
+    # Red del host: necesaria para que el descubrimiento de las Yeelight
+    # (multicast) llegue a las bombillas de tu red local.
+    network_mode: host
+    env_file: .env
+    volumes:
+      - ./data:/data

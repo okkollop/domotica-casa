@@ -1,0 +1,15 @@
+{
+  "name": "domotica-casa",
+  "version": "0.1.0",
+  "description": "Panel web para controlar las Yeelight, la calefacción Netatmo y las teles Samsung de casa",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "DEMO=1 node src/server.js",
+    "test": "node --test test/*.test.js"
+  }
+}

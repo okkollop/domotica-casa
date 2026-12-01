@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111317">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Casa">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>Casa</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <div>
+        <h1>Casa</h1>
+        <p class="clock" id="clock"></p>
+      </div>
+      <button class="btn ghost" id="all-off" type="button">Apagar luces</button>
+    </div>
+    <div class="summary" id="summary"></div>
+    <nav class="rooms" id="rooms" aria-label="Habitaciones"></nav>
+  </header>
+
+  <div class="banner" id="banner" hidden></div>
+  <main id="main">
+    <p class="empty" id="empty">Cargando dispositivos…</p>
+  </main>
+
+  <dialog id="edit">
+    <form method="dialog" id="edit-form">
+      <h2>Editar dispositivo</h2>
+      <label>Nombre<input name="name" maxlength="60" autocomplete="off"></label>
+      <label>Habitación<input name="room" maxlength="60" list="room-list" autocomplete="off"></label>
+      <datalist id="room-list"></datalist>
+      <div class="dialog-actions">
+        <button class="btn ghost" value="cancel" formnovalidate>Cancelar</button>
+        <button class="btn primary" value="save">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
